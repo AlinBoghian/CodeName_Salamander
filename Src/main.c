@@ -18,8 +18,26 @@
 
 #include <stdint.h>
 
+#include "stm32f4xx_ll_bus.h"
+#include "stm32f4xx_ll_gpio.h"
+#include "stm32f4xx_ll_utils.h"
+
+#define LED_PORT GPIOA
+#define LED_PIN  LL_GPIO_PIN_5   /* LD2 on Nucleo-F446RE */
+
 int main(void)
 {
-    /* Loop forever */
-	for(;;);
+    /* Running on the 16 MHz HSI after reset (SystemInit) */
+    LL_Init1msTick(SystemCoreClock);
+
+    LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA);
+    LL_GPIO_SetPinMode(LED_PORT, LED_PIN, LL_GPIO_MODE_OUTPUT);
+    LL_GPIO_SetPinOutputType(LED_PORT, LED_PIN, LL_GPIO_OUTPUT_PUSHPULL);
+    LL_GPIO_SetPinSpeed(LED_PORT, LED_PIN, LL_GPIO_SPEED_FREQ_LOW);
+    LL_GPIO_SetPinPull(LED_PORT, LED_PIN, LL_GPIO_PULL_NO);
+
+    for (;;) {
+        LL_GPIO_TogglePin(LED_PORT, LED_PIN);
+        LL_mDelay(500);
+    }
 }

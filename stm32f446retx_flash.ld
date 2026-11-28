@@ -1,9 +1,9 @@
 /*
 ******************************************************************************
 **
-** @brief       : Linker script for STM32F103x8 devices from STM32F1 series
-**                      64KBytes FLASH
-**                      20KBytes RAM
+** @brief       : Linker script for STM32F446RETx devices from STM32F4 series
+**                      512KBytes FLASH
+**                      128KBytes RAM
 **
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -31,8 +31,8 @@
 /* Memories definition */
 MEMORY
 {
-  RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 20K
-  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 64K
+  RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 128K
+  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 512K
 }
 
 /* Entry Point */
